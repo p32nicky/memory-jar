@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memory Jar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .memory-jar-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .jar-title {
+            font-size: 2.5rem;
+            color: #4a4a4a;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .jar-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .jar-visual {
+            width: 200px;
+            height: 250px;
+            margin: 0 auto 30px;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.3) 20%, rgba(255, 255, 255, 0.1) 100%);
+            border: 8px solid #8B4A6B;
+            border-radius: 15px 15px 25px 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .jar-lid {
+            width: 220px;
+            height: 30px;
+            background: linear-gradient(180deg, #8B4A6B 0%, #6d3a54 100%);
+            border-radius: 10px;
+            position: absolute;
+            top: -20px;
+            left: -18px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .jar-papers {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="20" width="20" height="15" fill="%23f9d71c" opacity="0.8" transform="rotate(15)"/><rect x="40" y="30" width="18" height="12" fill="%23e74c3c" opacity="0.8" transform="rotate(-10)"/><rect x="20" y="45" width="22" height="14" fill="%2327ae60" opacity="0.8" transform="rotate(25)"/><rect x="50" y="55" width="19" height="13" fill="%233498db" opacity="0.8" transform="rotate(-20)"/><rect x="15" y="65" width="21" height="15" fill="%23f39c12" opacity="0.8" transform="rotate(8)"/><rect x="45" y="75" width="20" height="12" fill="%23e67e22" opacity="0.8" transform="rotate(-15)"/></svg>') center/contain no-repeat;
+        }
+
+        .draw-button {
+            background: linear-gradient(145deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-family: 'Georgia', serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .draw-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(145deg, #e67e22, #d68910);
+        }
+
+        .draw-button:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .memory-display {
+            min-height: 120px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .memory-display.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .memory-text {
+            font-size: 1.4rem;
+            color: #444;
+            text-align: center;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .hearts {
+            color: #e74c3c;
+            font-size: 1.2em;
+            margin: 0 10px;
+        }
+
+        .empty-state {
+            color: #999;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #f39c12;
+            font-size: 1.5rem;
+            animation: sparkle 1s ease-in-out;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="memory-jar-container">
+        <h1 class="jar-title">🫙 Our Memory Jar</h1>
+        <p class="jar-subtitle">A collection of our favorite moments together</p>
+        
+        <div class="jar-visual">
+            <div class="jar-lid"></div>
+            <div class="jar-papers"></div>
+        </div>
+        
+        <button class="draw-button" onclick="drawMemory()">✨ Draw a Memory ✨</button>
+        
+        <div class="memory-display" id="memoryDisplay">
+            <p class="empty-state">Click the button above to draw a cherished memory!</p>
+        </div>
+    </div>
+
+    <script>
+        const memories = [
+            "Our wedding day",
+            "RUI Puerto Vallarta", 
+            "Camden being born",
+            "Our honeymoon",
+            "Drunken Mel at the vintage festival",
+            "Every time we go to Las Vegas",
+            "Fontaine Blue Pool with Camden",
+            "Taking Camden to London",
+            "Our Trip to New York",
+            "Our Trip to Austin"
+        ];
+
+        let lastMemoryIndex = -1;
+
+        function drawMemory() {
+            // Create sparkle effect
+            createSparkles();
+            
+            // Get a random memory that's different from the last one
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * memories.length);
+            } while (randomIndex === lastMemoryIndex && memories.length > 1);
+            
+            lastMemoryIndex = randomIndex;
+            const selectedMemory = memories[randomIndex];
+            
+            // Display the memory with animation
+            const memoryDisplay = document.getElementById('memoryDisplay');
+            
+            // Fade out current content
+            memoryDisplay.classList.remove('show');
+            
+            setTimeout(() => {
+                memoryDisplay.innerHTML = `
+                    <p class="memory-text">
+                        <span class="hearts">💕</span>
+                        ${selectedMemory}
+                        <span class="hearts">💕</span>
+                    </p>
+                `;
+                memoryDisplay.classList.add('show');
+            }, 250);
+        }
+
+        function createSparkles() {
+            const container = document.querySelector('.memory-jar-container');
+            const sparkleCount = 6;
+            
+            for (let i = 0; i < sparkleCount; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.innerHTML = '✨';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                container.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1000);
+            }
+        }
+
+        // Initialize display
+        document.getElementById('memoryDisplay').classList.add('show');
+    </script>
+</body>
+</html>
